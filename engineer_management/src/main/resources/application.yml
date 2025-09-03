@@ -1,0 +1,30 @@
+# Server Port for Engineer Management Microservice
+server:
+  port: 8101 # This must be a different port from your other microservices (e.g., 8080 and 8081).
+
+# JWT Configuration (for token validation)
+app:
+  jwtSecret: YourSuperSecretKeyThatIsAtLeast256BitsLongAndShouldBeStoredSecurelyInProduction
+  # Note: The jwtSecret MUST be identical across the login, incident_management, and engineer_management services.
+
+# URL of the Incident Management Microservice
+incident_management:
+  url: http://localhost:8096 # Adjust this URL if your incident_management microservice is running on a different host or port.
+
+# PostgreSQL Database Configuration
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/engineerDB # Change 'localhost' and 'engineer_management_db' to match your setup.
+    username: postgres # Replace with your PostgreSQL username.
+    password: postgres # Replace with your PostgreSQL password.
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update # 'update' is for development. Use 'validate' or 'none' for production.
+    show-sql: true # Set to 'false' in production.
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/ # Eureka Server URL

@@ -1,0 +1,22 @@
+# src/main/resources/application.yml
+server:
+  port: 8099 # Unique port for the Alert Service
+
+spring:
+  application:
+    name: alert_service
+
+# JWT Secret (MUST BE THE SAME ACROSS ALL MICROSERVICES)
+app:
+  jwtSecret: YourSuperSecretKeyThatIsAtLeast256BitsLongAndShouldBeStoredSecurelyInProduction
+  # This is crucial for validating the JWT token sent from the incident_management service.
+
+# URL of the Incident Management Microservice
+incident_management:
+  url: http://localhost:8096 # The alert service will use this to call incident_management's API.
+
+# Eureka Client Configuration
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/ # Eureka Server URL

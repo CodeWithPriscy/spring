@@ -1,0 +1,23 @@
+# src/main/resources/application.yml
+server:
+  port: 8100 # Unique port for the admin_management service
+
+spring:
+  application:
+    name: admin_management
+
+# JWT Secret (MUST BE THE SAME ACROSS ALL MICROSERVICES)
+app:
+  jwtSecret: YourSuperSecretKeyThatIsAtLeast256BitsLongAndShouldBeStoredSecurelyInProduction
+  # This is crucial for validating the JWT token received from the login service.
+
+# URL of the Incident Management Microservice
+incident:
+  service:
+    url: http://localhost:8096 # The admin_management service will use this URL to make API calls to get incident data.
+
+# Eureka Client Configuration
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/ # Eureka Server URL

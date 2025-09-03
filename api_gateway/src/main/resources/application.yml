@@ -1,0 +1,47 @@
+server:
+  port: 8081   # API Gateway port
+
+spring:
+  application:
+    name: api-gateway
+
+  main:
+    web-application-type: reactive   # Required for Spring Cloud Gateway
+
+  cloud:  
+    gateway:
+      routes:
+        # ✅ Outage Service (REST APIs)
+        - id: outage-service
+          uri: lb://outage-service
+          predicates:
+            - Path=/outages/**
+
+        # ✅ Incident Service (REST APIs)
+        - id: incident-service
+          uri: lb://incident-service
+          predicates:
+            - Path=/incidents/**
+
+        # ✅ Incident Service (WebSocket APIs)
+        - id: incident-ws
+          uri: lb://incident-service
+          predicates:
+            - Path=/ws/incidents/**
+
+        # ✅ Admin Service (REST APIs)
+        - id: admin-service
+          uri: lb://admin-service
+          predicates:
+            - Path=/admin/**
+
+        # ✅ Admin Service (WebSocket APIs)
+        - id: admin-ws
+          uri: lb://admin-service
+          predicates:
+            - Path=/ws/admin/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

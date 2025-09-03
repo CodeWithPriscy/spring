@@ -1,0 +1,32 @@
+# src/main/resources/application.yml
+server:
+  port: 8102 # A unique port for the login microservice
+
+spring:
+  application:
+    name: login_service # Name for service discovery in Eureka
+  datasource:
+    url: jdbc:postgresql://localhost:5432/loginDB # Adjust the host, port, and database name as needed
+    username: postgres # Replace with your PostgreSQL username
+    password: postgres # Replace with your PostgreSQL password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update # 'update' for development. Use 'validate' or 'none' for production
+    show-sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+datasource:
+  initialization-mode: never
+# JWT Configuration (Crucial for token creation and validation)
+
+app:
+  jwtSecret: YourSuperSecretKeyThatIsAtLeast256BitsLongAndShouldBeStoredSecurelyInProduction
+  # The jwtSecret MUST be the same across all microservices that use JWTs.
+  jwtExpirationInMs: 86400000 # Token expiration time in milliseconds (24 hours)
+
+# Eureka Client Configuration
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/ # The URL of your Eureka server
